@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg-primary text-text-primary font-sans;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 58, 237, 0.12), transparent),
+      radial-gradient(ellipse 60% 30% at 80% 80%, rgba(99, 102, 241, 0.06), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: rgba(124, 58, 237, 0.3);
+    color: #f1f0ff;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+}
+
+@layer components {
+  /* ─── Card ─────────────────────────────────────── */
+  .card {
+    @apply bg-bg-card rounded-2xl border border-border-subtle shadow-card
+           transition-all duration-300;
+  }
+  .card-hover {
+    @apply hover:border-border-muted hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ─── Button ───────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl font-medium text-sm
+           transition-all duration-200 cursor-pointer select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-light
+           shadow-glow-sm hover:shadow-glow active:scale-95;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-tertiary text-text-secondary border border-border-muted
+           hover:bg-bg-hover hover:text-text-primary active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn text-text-secondary hover:text-text-primary hover:bg-bg-hover active:scale-95;
+  }
+
+  /* ─── Badge ────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-medium;
+  }
+  .badge-skill    { @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20; }
+  .badge-company  { @apply badge bg-amber-500/10  text-amber-400  border border-amber-500/20; }
+  .badge-project  { @apply badge bg-violet-500/10 text-violet-400 border border-violet-500/20; }
+  .badge-person   { @apply badge bg-indigo-500/10 text-indigo-400 border border-indigo-500/20; }
+
+  /* ─── Input ────────────────────────────────────── */
+  .input {
+    @apply w-full bg-bg-tertiary border border-border-muted rounded-xl px-4 py-2.5
+           text-text-primary placeholder:text-text-muted text-sm
+           focus:outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/20
+           transition-all duration-200;
+  }
+
+  /* ─── Skeleton ─────────────────────────────────── */
+  .skeleton {
+    @apply bg-bg-tertiary rounded-lg animate-pulse;
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.04) 25%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  /* ─── Sidebar ──────────────────────────────────── */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-text-muted transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-item:hover {
+    @apply bg-bg-hover text-text-primary;
+  }
+  .sidebar-item.active {
+    @apply bg-accent/15 text-accent-lighter border border-accent/20;
+  }
+
+  /* ─── Stat card ─────────────────────────────────── */
+  .stat-card {
+    @apply card p-6 flex flex-col gap-3;
+  }
+  
+  /* ─── Section title ─────────────────────────────── */
+  .section-title {
+    @apply text-xs font-semibold text-text-muted uppercase tracking-widest;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #a78bfa, #6366f1);
+  }
+  .border-gradient {
+    border-image: linear-gradient(135deg, #7c3aed, #6366f1) 1;
+  }
+  .glow-dot {
+    box-shadow: 0 0 6px currentColor;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "professional-network-explorer-scripts",
+  "version": "1.0.0",
+  "description": "Seed scripts for Professional Network Explorer",
+  "scripts": {
+    "seed": "ts-node --esm seed.ts",
+    "seed:clear": "ts-node --esm seed.ts --clear"
+  },
+  "dependencies": {
+    "neo4j-driver": "^5.21.0",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.3"
+  },
+  "type": "module"
+}
