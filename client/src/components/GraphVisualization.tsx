@@ -43,6 +43,11 @@ export default function GraphVisualization({
 
   // Auto-fit on mount / data change
   useEffect(() => {
+    if (fgRef.current) {
+      // Spread nodes apart to prevent labels from overlapping and being unreadable
+      fgRef.current.d3Force("charge").strength(-200);
+      fgRef.current.d3Force("link").distance(75);
+    }
     const timeout = setTimeout(() => {
       if (fgRef.current?.zoomToFit) {
         fgRef.current.zoomToFit(400, 60);
