@@ -10,7 +10,7 @@
     "install:all": "npm install && cd server && npm install && cd ../client && npm install && cd ../scripts && npm install",
     "seed": "cd scripts && npx ts-node --esm seed.ts",
     "seed:clear": "cd scripts && npx ts-node --esm seed.ts --clear",
-    "build": "cd client && npm run build && cd ../server && npm run build"
+    "build": "cd client && npm install && npm run build"
   },
   "devDependencies": {
     "concurrently": "^8.2.2",
